@@ -1,0 +1,14 @@
+---
+# Where to deploy the application
+app_dir: "/home/{{ username }}/{{ appname }}"
+
+# Where to download the archive on the target host
+download_dir: "/var/tmp"
+archive_path: "{{ download_dir }}/{{ appname }}.tar.gz"
+
+# Expected startup script after extraction
+app_script: "{{ appname }}.sh"
+
+# systemd unit
+service_name: "{{ appname }}"
+service_path: "/etc/systemd/system/{{ service_name }}.service"

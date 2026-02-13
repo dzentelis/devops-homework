@@ -1,0 +1,65 @@
+---
+- name: Create application user
+  ansible.builtin.user:
+    name: "{{ username }}"
+    shell: /bin/bash
+    home: "/home/{{ username }}"
+    create_home: true
+    move_home: true
+    state: present
+
+- name: Ensure home directory exists
+  file:
+    path: "/home/{{ username }}"
+    state: directory
+    owner: "{{ username }}"
+    group: "{{ username }}"
+    mode: "0755"
+
+- name: Ensure application directory exists
+  ansible.builtin.file:
+    path: "{{ app_dir }}"
+    state: directory
+    owner: "{{ username }}"
+    group: "{{ username }}"
+    mode: "0755"
+
+- name: Download package from URL
+  ansible.builtin.get_url:
+    url: "{{ url }}"
+    dest: "{{ archive_path }}"
+    mode: "0644"
+    force: false
+  register: download_result
+
+- name: Extract package to application directory
+  ansible.builtin.unarchive:
+    src: "{{ archive_path }}"
+    dest: "{{ app_dir }}"
+    remote_src: true
+    owner: "{{ username }}"
+    group: "{{ username }}"
+  when: download_result.changed
+  notify: restart app
+
+- name: Ensure startup script is executable
+  ansible.builtin.file:
+    path: "{{ app_dir }}/{{ app_script }}"
+    owner: "{{ username }}"
+    group: "{{ username }}"
+    mode: "0755"
+
+- name: Install systemd unit file
+  ansible.builtin.template:
+    src: app.service.j2
+    dest: "{{ service_path }}"
+    mode: "0644"
+  notify:
+    - systemd daemon-reload
+    - restart app
+
+- name: Enable and start the application service
+  ansible.builtin.systemd:
+    name: "{{ service_name }}"
+    enabled: true
+    state: started

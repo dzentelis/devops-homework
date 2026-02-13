@@ -1,0 +1,17 @@
+[Unit]
+Description={{ appname }} application
+After=network.target
+
+[Service]
+Type=simple
+User={{ username }}
+Group={{ username }}
+WorkingDirectory={{ app_dir }}
+ExecStart=/bin/bash {{ app_dir }}/{{ app_script }}
+Restart=on-failure
+RestartSec=3
+StandardOutput=append:{{ app_dir }}/app.log
+StandardError=append:{{ app_dir }}/app.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,668 @@
+{
+  "info": {
+    "_postman_id": "79cb95eb-20f5-4e6c-ad83-353420bd919e",
+    "name": "demo-rest-project",
+    "description": "Postman collection for TMF641 demo with saved example responses (no backend required).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52307366",
+    "_collection_link": "https://go.postman.co/collection/52307366-79cb95eb-20f5-4e6c-ad83-353420bd919e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "ServiceOrder",
+      "item": [
+        {
+          "name": "List Service Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/serviceOrder",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "serviceOrder"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/serviceOrder",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "serviceOrder"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": \"45\",\n        \"href\": \"{{baseUrl}}/serviceOrder/45\",\n        \"externalId\": \"EXT-10001\",\n        \"priority\": \"1\",\n        \"category\": \"consumer\",\n        \"description\": \"New internet service order\",\n        \"state\": \"acknowledged\",\n        \"orderDate\": \"2026-02-10T09:37:40.508Z\",\n        \"@type\": \"ServiceOrder\",\n    \"relatedParty\": [\n        {\n            \"id\": \"456\",\n            \"role\": \"requester\",\n            \"name\": \"Jonas Jonaitis\",\n            \"@referredType\": \"Individual\"\n        }\n    ],\n    \"orderItem\": [\n        {\n            \"id\": \"1\",\n            \"action\": \"add\",\n            \"state\": \"acknowledged\",\n            \"service\": {\n                \"@type\": \"InternetAccess\",\n                \"serviceType\": \"CFS\",\n                \"state\": \"active\",\n                \"serviceCharacteristic\": [\n                    {\n                        \"name\": \"speed\",\n                        \"valueType\": \"string\",\n                        \"value\": \"1Gbps\"\n                    }\n                ]\n            }\n        }\n    ]\n\n\n    },\n    {\n        \"id\": \"100\",\n        \"href\": \"{{baseUrl}}/serviceOrder/100\",\n        \"externalId\": \"EXT-10002\",\n        \"priority\": \"2\",\n        \"category\": \"business\",\n        \"description\": \"VPN service change\",\n        \"state\": \"inProgress\",\n        \"orderDate\": \"2026-02-09T13:10:00.000Z\",\n        \"@type\": \"ServiceOrder\"\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Retrieve Service Order by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status is 200 OK\", function () {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"ServiceOrder has basic fields\", function () {\r",
+                  "  const body = pm.response.json();\r",
+                  "  pm.expect(body).to.have.property(\"id\");\r",
+                  "  pm.expect(body).to.have.property(\"state\");\r",
+                  "  pm.expect(body).to.have.property(\"orderItem\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/serviceOrder/{orderId}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "serviceOrder",
+                "{orderId}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/serviceOrder/{orderId}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "serviceOrder",
+                    "{orderId}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n    \"id\": \"45\",\n    \"href\": \"{{baseUrl}}/serviceOrder/45\",\n    \"externalId\": \"EXT-10001\",\n    \"priority\": \"1\",\n    \"category\": \"consumer\",\n    \"description\": \"New internet service order\",\n    \"state\": \"acknowledged\",\n    \"orderDate\": \"2026-02-10T09:37:40.508Z\",\n    \"requestedStartDate\": \"2026-02-11T09:00:00.000Z\",\n    \"requestedCompletionDate\": \"2026-02-11T19:00:00.000Z\",\n    \"startDate\": \"2026-02-10T09:37:45.000Z\",\n    \"@type\": \"ServiceOrder\",\n    \"relatedParty\": [\n        {\n            \"id\": \"456\",\n            \"role\": \"requester\",\n            \"name\": \"Jonas Jonaitis\",\n            \"@referredType\": \"Individual\"\n        }\n    ],\n    \"orderItem\": [\n        {\n            \"id\": \"1\",\n            \"action\": \"add\",\n            \"state\": \"acknowledged\",\n            \"service\": {\n                \"@type\": \"InternetAccess\",\n                \"serviceType\": \"CFS\",\n                \"state\": \"active\",\n                \"serviceCharacteristic\": [\n                    {\n                        \"name\": \"speed\",\n                        \"valueType\": \"string\",\n                        \"value\": \"1Gbps\"\n                    }\n                ]\n            }\n        }\n    ]\n}"
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/serviceOrder/{orderId}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "serviceOrder",
+                    "{orderId}"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Not Found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Service Order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status is 201 Created\", function () {\r",
+                  "  pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response returns id and href\", function () {\r",
+                  "  const body = pm.response.json();\r",
+                  "  pm.expect(body).to.have.property(\"id\");\r",
+                  "  pm.expect(body).to.have.property(\"href\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"externalId\": \"EXT-20001\",\n  \"priority\": \"1\",\n  \"description\": \"Create new service\",\n  \"category\": \"consumer\",\n  \"requestedStartDate\": \"2026-02-11T09:00:00.000Z\",\n  \"requestedCompletionDate\": \"2026-02-11T09:00:00.000Z\",\n  \"@type\": \"ServiceOrder\",\n  \"orderItem\": [\n    {\n      \"id\": \"1\",\n      \"action\": \"add\",\n      \"service\": {\n        \"@type\": \"InternetAccess\",\n        \"serviceType\": \"CFS\"\n      }\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/serviceOrder",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "serviceOrder"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"externalId\": \"EXT-20001\",\n  \"priority\": \"1\",\n  \"description\": \"Create new service\",\n  \"category\": \"consumer\",\n  \"requestedStartDate\": \"2026-02-11T09:00:00.000Z\",\n  \"requestedCompletionDate\": \"2026-02-11T09:00:00.000Z\",\n  \"@type\": \"ServiceOrder\",\n  \"orderItem\": [\n    {\n      \"id\": \"1\",\n      \"action\": \"add\",\n      \"service\": {\n        \"@type\": \"InternetAccess\",\n        \"serviceType\": \"CFS\"\n      }\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/serviceOrder",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "serviceOrder"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Location",
+                  "value": "/serviceOrder/9001"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"45\",\n  \"href\": \"{{baseUrl}}/serviceOrder/45\"\n}"
+            },
+            {
+              "name": "400 Bad Request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"externalId\": \"EXT-20001\",\n  \"priority\": \"1\",\n  \"description\": \"Create new service\",\n  \"category\": \"consumer\",\n  \"requestedStartDate\": \"2026-02-11T09:00:00.000Z\",\n  \"requestedCompletionDate\": \"2026-02-11T09:00:00.000Z\",\n  \"@type\": \"ServiceOrder\",\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/serviceOrder",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "serviceOrder"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"orderItem is mandatory (1..*)\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Patch Service Order",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated description via PATCH\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/serviceOrder/{orderId}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "serviceOrder",
+                "{orderId}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"description\": \"Updated description via PATCH\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/serviceOrder/{orderId}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "serviceOrder",
+                    "{orderId}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"id\": \"45\",\n  \"href\": \"{{baseUrl}}/serviceOrder/45\"\n}"
+            },
+            {
+              "name": "400 Bad Request",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"description\": \"Updated description via PATCH\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/serviceOrder/{orderId}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "serviceOrder",
+                    "{orderId}"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Attribute 'id' is not patchable\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Service Order",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/serviceOrder/{orderId}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "serviceOrder",
+                "{orderId}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/serviceOrder/{orderId}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "serviceOrder",
+                    "{orderId}"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/serviceOrder/{orderId}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "serviceOrder",
+                    "{orderId}"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Not Found\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hub",
+      "item": [
+        {
+          "name": "Register Listener",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"callback\": \"https://example-client.com/listener\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/hub",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hub"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"callback\": \"https://example-client.com/listener\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/hub",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hub"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Location",
+                  "value": "/hub/3001"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"50\",\n  \"callback\": \"https://example-client.com/listener\",\n  \"query\": \"null\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Unregister Listener",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hub/{hubId}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "hub",
+                "{hubId}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/hub/{hubId}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "hub",
+                    "{hubId}"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Sample Callback Payload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"e-00001\",\n  \"eventTime\": \"2026-02-11T12:05:00.000Z\",\n  \"eventType\": \"ServiceOrderCreateNotification\",\n  \"event\": {\n    \"serviceOrder\": {\n      \"id\": \"45\",\n      \"href\": \"{{baseUrl}}/serviceOrder/45\",\n      \"state\": \"acknowledged\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/client/listener",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "client",
+                "listener"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"eventId\": \"e-00001\",\n  \"eventTime\": \"2026-02-11T12:05:00.000Z\",\n  \"eventType\": \"ServiceOrderCreateNotification\",\n  \"event\": {\n    \"serviceOrder\": {\n      \"id\": \"45\",\n      \"href\": \"{{baseUrl}}/serviceOrder/45\",\n      \"state\": \"acknowledged\"\n    }\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/client/listener",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "client",
+                    "listener"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"received\": true,\n  \"message\": \"Notification accepted\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+---
+- name: Deploy application package to multiple Linux servers
+  hosts: linux_servers
+  become: true
+  gather_facts: true
+
+  vars_prompt:
+    - name: username
+      prompt: "Username"
+      private: no
+    - name: appname
+      prompt: "Application name"
+      private: no
+    - name: url
+      prompt: "Package URL"
+      private: no
+
+  pre_tasks:
+    - name: Validate required inputs
+      ansible.builtin.assert:
+        that:
+          - username is string and (username | length > 0)
+          - appname is string and (appname | length > 0)
+          - url is string and (url | length > 0)
+        fail_msg: "Provide username, appname and url"
+
+  roles:
+    - deploy_app
